@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>PADHAKU — Padhai ka Smart Saathi</title>
+    <meta name="description" content="Study materials, video lectures, notes, practice questions, current affairs and preparation roadmaps—all in one place." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.0/dist/umd/supabase.min.js"></script>
+    <style>
+        /* ===== CSS VARIABLES (same as existing) ===== */
+        :root {
+            --navy: #0a1a3a;
+            --navy-light: #1a2d5a;
+            --gold: #d4a843;
+            --gold-light: #f0d68a;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #868e96;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(10, 26, 58, 0.10);
+            --shadow-hover: 0 8px 32px rgba(10, 26, 58, 0.18);
+            --transition: 0.25s ease;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        /* ===== RESET & BASE (unchanged) ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font);
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            padding-top: 64px;
+            padding-bottom: 72px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            font-size: inherit;
+            border: none;
+            background: none;
+        }
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+        /* ===== UTILITY ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .badge {
+            font-size: 0.75rem;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-24 {
+            margin-top: 24px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .mb-24 {
+            margin-bottom: 24px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .gap-12 {
+            gap: 12px;
+        }
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            background: var(--navy);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .btn-primary.gold {
+            background: var(--gold);
+            color: var(--navy);
+        }
+        .btn-primary.gold:hover {
+            background: var(--gold-light);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid var(--navy);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.8rem;
+            border-radius: 30px;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        /* ===== CARD ===== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 18px 16px;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+        .card-clickable {
+            cursor: pointer;
+        }
+        .card-header {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .card-sub {
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+        /* ===== TOP NAV ===== */
+        .topnav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0 16px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        }
+        .topnav .brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .topnav .brand span {
+            color: var(--gold);
+        }
+        .topnav .brand small {
+            font-size: 0.6rem;
+            font-weight: 400;
+            opacity: 0.7;
+            display: none;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+        .nav-links a,
+        .nav-links button {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .nav-links a:hover,
+        .nav-links button:hover,
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+        }
+        .nav-links a.active {
+            background: var(--gold);
+            color: var(--navy);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 6px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .hamburger.open span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        /* ===== MOBILE NAV OVERLAY ===== */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 26, 58, 0.92);
+            z-index: 999;
+            padding: 20px 16px;
+            overflow-y: auto;
+            backdrop-filter: blur(4px);
+        }
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+        .mobile-nav-overlay .nav-links-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            list-style: none;
+        }
+        .mobile-nav-overlay .nav-links-mobile a,
+        .mobile-nav-overlay .nav-links-mobile button {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+        }
+        .mobile-nav-overlay .nav-links-mobile a:hover,
+        .mobile-nav-overlay .nav-links-mobile button:hover,
+        .mobile-nav-overlay .nav-links-mobile a.active {
+            background: rgba(212, 168, 67, 0.25);
+            color: var(--gold-light);
+        }
+        /* ===== BOTTOM NAV (mobile) ===== */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            padding: 6px 0 env(safe-area-inset-bottom, 6px) 0;
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+        }
+        .bottom-nav .bnav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .bottom-nav .bnav button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.6rem;
+            color: var(--gray-600);
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            font-weight: 500;
+            gap: 2px;
+        }
+        .bottom-nav .bnav button .icon {
+            font-size: 1.4rem;
+        }
+        .bottom-nav .bnav button.active {
+            color: var(--navy);
+        }
+        .bottom-nav .bnav button.active .icon {
+            color: var(--gold);
+        }
+        /* ===== PAGE CONTAINER ===== */
+        .page {
+            display: none;
+            animation: fadeUp 0.3s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #0d2b5e 100%);
+            color: var(--white);
+            padding: 40px 0 48px;
+            border-radius: 0 0 40px 40px;
+            margin: -16px -16px 24px -16px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        .hero h1 span {
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 1rem;
+            opacity: 0.85;
+            max-width: 560px;
+            margin: 12px 0 20px;
+        }
+        .hero .search-box {
+            display: flex;
+            background: var(--white);
+            border-radius: 50px;
+            overflow: hidden;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        .hero .search-box input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            min-width: 0;
+        }
+        .hero .search-box button {
+            padding: 14px 24px;
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            border: none;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .hero .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .hero .hero-actions .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+        }
+        .hero .hero-actions .btn-primary:hover {
+            background: var(--gold-light);
+        }
+        .hero .hero-actions .btn-outline {
+            border-color: rgba(255, 255, 255, 0.4);
+            color: var(--white);
+        }
+        .hero .hero-actions .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--white);
+        }
+        /* ===== QUICK ACCESS ===== */
+        .quick-access .card {
+            text-align: center;
+            padding: 20px 12px;
+        }
+        .quick-access .card .icon {
+            font-size: 2.2rem;
+        }
+        .quick-access .card .label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 4px;
+            color: var(--navy);
+        }
+        /* ===== STUDY MATERIAL LIST ===== */
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+        .resource-item .icon {
+            font-size: 1.6rem;
+            width: 40px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .resource-item .info {
+            flex: 1;
+            min-width: 0;
+        }
+        .resource-item .info .title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--navy);
+        }
+        .resource-item .info .meta {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+        .resource-item .tag {
+            font-size: 0.65rem;
+            background: var(--gray-200);
+            padding: 2px 10px;
+            border-radius: 12px;
+            color: var(--gray-700);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        /* ===== NEWS ITEM ===== */
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        .news-item .title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--navy);
+        }
+        .news-item .meta {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .news-item .meta .cat {
+            background: var(--gray-200);
+            padding: 0 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--gray-700);
+        }
+        /* ===== ROADMAP CARD ===== */
+        .roadmap-card .card {
+            padding: 16px;
+        }
+        .roadmap-card .card .title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--navy);
+        }
+        .roadmap-card .card .desc {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin: 4px 0 8px;
+        }
+        .roadmap-card .card .steps {
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+        .roadmap-card .card .steps span {
+            display: inline-block;
+            background: var(--gray-100);
+            padding: 2px 10px;
+            border-radius: 12px;
+            margin: 2px 4px 2px 0;
+        }
+        /* ===== CLASS / SUBJECT VIEW ===== */
+        .class-grid .card {
+            text-align: center;
+            padding: 20px 12px;
+        }
+        .class-grid .card .num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .class-grid .card .label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+        .subject-chip {
+            display: inline-block;
+            background: var(--gray-100);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--navy);
+            margin: 4px 6px 4px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .subject-chip:hover,
+        .subject-chip.active {
+            border-color: var(--gold);
+            background: var(--white);
+        }
+        .chapter-list {
+            list-style: none;
+            padding: 0;
+        }
+        .chapter-list li {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 6px;
+        }
+        .chapter-list li:hover {
+            background: var(--gray-100);
+        }
+        .chapter-list li .ch-name {
+            font-weight: 500;
+        }
+        .chapter-list li .ch-badge {
+            font-size: 0.7rem;
+            color: var(--gray-600);
+        }
+        /* ===== STREAM SELECT ===== */
+        .stream-grid .card {
+            text-align: center;
+            padding: 24px 12px;
+            cursor: pointer;
+        }
+        .stream-grid .card .icon {
+            font-size: 2.8rem;
+        }
+        .stream-grid .card .label {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-top: 6px;
+        }
+        /* ===== EXAM CARD ===== */
+        .exam-card .card {
+            text-align: center;
+            padding: 20px 12px;
+        }
+        .exam-card .card .icon {
+            font-size: 2.4rem;
+        }
+        .exam-card .card .label {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--navy);
+        }
+        .exam-card .card .sub {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        /* ===== TEST UI ===== */
+        .test-question {
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            border-left: 4px solid var(--gold);
+        }
+        .test-question .q-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .test-question .options label {
+            display: block;
+            padding: 8px 14px;
+            margin: 4px 0;
+            background: var(--white);
+            border-radius: 8px;
+            border: 2px solid var(--gray-200);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .test-question .options label:hover {
+            border-color: var(--gray-400);
+        }
+        .test-question .options input:checked+span {
+            font-weight: 600;
+        }
+        .test-question .options input:checked~label {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 16px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .breadcrumb a {
+            color: var(--navy);
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+        .breadcrumb .sep {
+            color: var(--gray-400);
+        }
+        .breadcrumb .current {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+        /* ===== CLASS PAGE SPECIFIC ===== */
+        .class-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+        }
+        .class-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .class-header p {
+            opacity: 0.85;
+            font-size: 1rem;
+            margin: 8px 0 16px;
+        }
+        .class-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+        }
+        .class-stats .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .class-stats .stat .num {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+        /* ===== SUBJECT CARD ===== */
+        .subject-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+        }
+        .subject-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .subject-card .subj-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--navy);
+        }
+        .subject-card .subj-desc {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin: 4px 0 8px;
+        }
+        .subject-card .subj-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+        .subject-card .subj-stats span {
+            background: var(--gray-100);
+            padding: 2px 10px;
+            border-radius: 12px;
+        }
+        .subject-card .btn {
+            margin-top: 12px;
+            align-self: flex-start;
+        }
+        /* ===== CHAPTER PAGE ===== */
+        .chapter-header {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            border-left: 6px solid var(--gold);
+        }
+        .chapter-header h2 {
+            font-size: 1.6rem;
+            color: var(--navy);
+        }
+        .chapter-header .sub {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+        .chapter-header .desc {
+            margin-top: 8px;
+            color: var(--gray-700);
+        }
+        .chapter-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid var(--gray-200);
+        }
+        .chapter-section h3 {
+            color: var(--navy);
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .chapter-section .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .chapter-section .video-card {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .chapter-section .video-card .thumb {
+            background: var(--gray-300);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--gray-600);
+        }
+        .chapter-section .video-card .info {
+            padding: 10px;
+        }
+        .chapter-section .video-card .info .title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .chapter-section .video-card .info .meta {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+        .chapter-section .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .chapter-section .btn-group .btn {
+            flex: 1 0 auto;
+        }
+        .chapter-section .resource-block {
+            margin: 12px 0;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--radius);
+        }
+        .chapter-section .resource-block .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        .chapter-section .resource-block .item:last-child {
+            border-bottom: none;
+        }
+        .progress-bar {
+            background: var(--gray-200);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        .bookmark-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray-400);
+        }
+        .bookmark-btn.active {
+            color: var(--gold);
+        }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+                padding-bottom: 68px;
+            }
+            .topnav {
+                height: 60px;
+                padding: 0 12px;
+            }
+            .topnav .brand {
+                font-size: 1.2rem;
+            }
+            .topnav .brand small {
+                display: inline;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .bottom-nav {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .hero p {
+                font-size: 0.9rem;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .hero .search-box input {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+            }
+            .hero .search-box button {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+            .class-header h1 {
+                font-size: 1.6rem;
+            }
+            .class-stats {
+                gap: 10px;
+            }
+            .chapter-section .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .subject-card .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            .hero {
+                padding: 28px 0 32px;
+                border-radius: 0 0 28px 28px;
+                margin: -12px -12px 16px -12px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            .container {
+                padding: 0 12px;
+            }
+            .bottom-nav .bnav button {
+                font-size: 0.5rem;
+                padding: 2px 4px;
+            }
+            .bottom-nav .bnav button .icon {
+                font-size: 1.2rem;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-nav-overlay {
+                display: none !important;
+            }
+            .hamburger {
+                display: none !important;
+            }
+        }
+        /* ===== MISC ===== */
+        .badge-gold {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-600);
+        }
+        .empty-state .icon {
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            box-shadow: var(--shadow-hover);
+            z-index: 9999;
+            animation: fadeUp 0.3s ease;
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.success {
+            background: #28a745;
+        }
+        .toast.error {
+            background: #dc3545;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--navy);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 0;
+            margin-bottom: 12px;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+        }
+        .back-btn:hover {
+            color: var(--gold);
+        }
+        /* ===== LOGIN/OTP OVERLAY ===== */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(6px);
+            transition: opacity 0.3s ease;
+        }
+        .auth-overlay.hidden {
+            display: none;
+        }
+        .auth-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeUp 0.3s ease;
+        }
+        .auth-box h2 {
+            color: var(--navy);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .auth-box .sub {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .auth-box label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            display: block;
+            margin-top: 12px;
+        }
+        .auth-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-top: 4px;
+            transition: var(--transition);
+        }
+        .auth-box input:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+        .auth-box .btn-primary {
+            width: 100%;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 14px;
+            font-size: 1rem;
+        }
+        .auth-box .otp-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .auth-box .otp-container input {
+            width: 48px;
+            height: 56px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 2px solid var(--gray-300);
+            background: var(--white);
+            transition: var(--transition);
+        }
+        .auth-box .otp-container input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.2);
+        }
+        .auth-box .otp-container input:disabled {
+            opacity: 0.6;
+        }
+        .auth-box .resend {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+        .auth-box .resend button {
+            color: var(--gold);
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .auth-box .resend button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .auth-box .error-msg {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .auth-box .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        .auth-box .back-link button {
+            color: var(--navy);
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        /* ===== RESPONSIVE AUTH ===== */
+        @media (max-width: 480px) {
+            .auth-box {
+                padding: 24px 16px;
+            }
+            .auth-box h2 {
+                font-size: 1.5rem;
+            }
+            .auth-box .otp-container input {
+                width: 40px;
+                height: 48px;
+                font-size: 1.2rem;
+            }
+        }
+        /* ===== HIDE MAIN SITE UNTIL AUTH ===== */
+        .main-site {
+            display: none;
+        }
+        .main-site.visible {
+            display: block;
+        }
+        /* ===== LOGOUT BUTTON IN DASHBOARD ===== */
+        .logout-btn {
+            background: var(--gray-200);
+            color: var(--gray-800);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOP NAV ===== -->
+    <nav class="topnav" id="topnav">
+        <div class="brand" onclick="navigateTo('home')">
+            📚 PADHAKU<span>.</span>
+            <small>Padhai ka Smart Saathi</small>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" class="active" data-page="home">Home</a></li>
+            <li><a href="#" data-page="classes1-10">Classes 1–10</a></li>
+            <li><a href="#" data-page="classes11-12">Classes 11–12</a></li>
+            <li><a href="#" data-page="exams">Exams</a></li>
+            <li><a href="#" data-page="roadmaps">Roadmaps</a></li>
+            <li><a href="#" data-page="study-materials">Materials</a></li>
+            <li><a href="#" data-page="news">News</a></li>
+            <li><a href="#" data-page="current-affairs">CA</a></li>
+            <li><a href="#" data-page="tests">Tests</a></li>
+            <li><a href="#" data-page="dashboard">Dashboard</a></li>
+            <!-- Admin removed -->
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ===== MOBILE NAV OVERLAY ===== -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <ul class="nav-links-mobile">
+            <li><a href="#" data-page="home" class="active">🏠 Home</a></li>
+            <li><a href="#" data-page="classes1-10">📚 Classes 1–10</a></li>
+            <li><a href="#" data-page="classes11-12">🎓 Classes 11–12</a></li>
+            <li><a href="#" data-page="exams">🏆 Competitive Exams</a></li>
+            <li><a href="#" data-page="roadmaps">🗺️ Roadmaps</a></li>
+            <li><a href="#" data-page="study-materials">📖 Study Materials</a></li>
+            <li><a href="#" data-page="news">📰 News</a></li>
+            <li><a href="#" data-page="current-affairs">📅 Current Affairs</a></li>
+            <li><a href="#" data-page="tests">🧪 Tests & Quizzes</a></li>
+            <li><a href="#" data-page="dashboard">👤 Dashboard</a></li>
+            <!-- Admin removed -->
+        </ul>
+    </div>
+
+    <!-- ===== BOTTOM NAV (mobile) ===== -->
+    <nav class="bottom-nav" id="bottomNav">
+        <div class="bnav">
+            <button class="active" data-page="home"><span class="icon">🏠</span>Home</button>
+            <button data-page="classes1-10"><span class="icon">📚</span>Classes</button>
+            <button data-page="search-global" onclick="navigateTo('home');document.getElementById('globalSearchInput')?.focus();"><span class="icon">🔍</span>Search</button>
+            <button data-page="tests"><span class="icon">🧪</span>Tests</button>
+            <button data-page="dashboard"><span class="icon">👤</span>Me</button>
+        </div>
+    </nav>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- ============================================================ -->
+    <!-- MAIN SITE WRAPPER (hidden until auth) -->
+    <!-- ============================================================ -->
+    <div class="main-site" id="mainSite">
+
+        <!-- PAGE: HOME -->
+        <div class="page active" id="page-home">
+            <!-- HERO -->
+            <section class="hero">
+                <div class="container">
+                    <h1>Learn Today. <span>Prepare for Tomorrow.</span></h1>
+                    <p>Study materials, video lectures, notes, practice questions, current affairs and preparation roadmaps—all in one place.</p>
+                    <div class="search-box">
+                        <input type="text" id="globalSearchInput" placeholder="Search for notes, videos, tests..." onkeydown="if(event.key==='Enter') doGlobalSearch()" />
+                        <button onclick="doGlobalSearch()">Search</button>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="navigateTo('classes1-10')">📚 Explore Classes</button>
+                        <button class="btn-outline" onclick="navigateTo('exams')">🏆 Competitive Exams</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="container">
+                <!-- QUICK ACCESS -->
+                <section class="quick-access mb-24">
+                    <h2 class="section-title">Quick Access</h2>
+                    <div class="grid-4">
+                        <div class="card card-clickable" onclick="navigateTo('classes1-10')"><div class="icon">📖</div><div class="label">Classes 1–5</div></div>
+                        <div class="card card-clickable" onclick="navigateTo('classes1-10')"><div class="icon">📘</div><div class="label">Classes 6–10</div></div>
+                        <div class="card card-clickable" onclick="navigateTo('classes11-12')"><div class="icon">🎓</div><div class="label">Classes 11–12</div></div>
+                        <div class="card card-clickable" onclick="navigateTo('exams')"><div class="icon">🏆</div><div class="label">Competitive Exams</div></div>
+                        <div class="card card-clickable" onclick="navigateTo('current-affairs')"><div class="icon">📅</div><div class="label">Current Affairs</div></div>
+                        <div class="card card-clickable" onclick="navigateTo('tests')"><div class="icon">🧪</div><div class="label">Tests &amp; Quizzes</div></div>
+                    </div>
+                </section>
+
+                <!-- LATEST STUDY MATERIALS -->
+                <section class="mb-24">
+                    <h2 class="section-title">📄 Latest Study Materials <span class="badge">New</span></h2>
+                    <div id="homeLatestMaterials" class="card">
+                        <div class="empty-state">Loading materials...</div>
+                    </div>
+                </section>
+
+                <!-- LATEST NEWS -->
+                <section class="mb-24">
+                    <h2 class="section-title">📰 Latest Education News</h2>
+                    <div id="homeLatestNews" class="card">
+                        <div class="empty-state">Loading news...</div>
+                    </div>
+                </section>
+
+                <!-- POPULAR ROADMAPS -->
+                <section class="mb-24">
+                    <h2 class="section-title">🗺️ Popular Roadmaps</h2>
+                    <div class="grid-3" id="homeRoadmaps">
+                        <!-- rendered by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- PAGE: CLASSES 1-10 (listing) -->
+        <div class="page" id="page-classes1-10">
+            <div class="container">
+                <h2 class="section-title">📚 Classes 1–10</h2>
+                <div class="grid-3 class-grid" id="classGrid">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: CLASSES 11-12 (listing) -->
+        <div class="page" id="page-classes11-12">
+            <div class="container">
+                <h2 class="section-title">🎓 Classes 11–12</h2>
+                <p style="color:var(--gray-600);margin-bottom:16px;">Select a stream to explore subjects.</p>
+                <div class="grid-3 stream-grid" id="streamGrid">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: CLASS DETAIL VIEW (dynamic) -->
+        <div class="page" id="page-class-view">
+            <div class="container">
+                <div id="classViewContent">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: COMPETITIVE EXAMS -->
+        <div class="page" id="page-exams">
+            <div class="container">
+                <h2 class="section-title">🏆 Competitive Exams</h2>
+                <div class="grid-3 exam-card" id="examGrid">
+                    <!-- rendered by JS -->
+                </div>
+                <div id="examDetailView" class="hidden mt-24">
+                    <button class="back-btn" onclick="closeExamDetail()">← Back to Exams</button>
+                    <div id="examDetailContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: ROADMAPS -->
+        <div class="page" id="page-roadmaps">
+            <div class="container">
+                <h2 class="section-title">🗺️ Preparation Roadmaps</h2>
+                <div class="grid-3 roadmap-card" id="roadmapGrid">
+                    <!-- rendered by JS -->
+                </div>
+                <div id="roadmapDetailView" class="hidden mt-24">
+                    <button class="back-btn" onclick="closeRoadmapDetail()">← Back to Roadmaps</button>
+                    <div id="roadmapDetailContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: STUDY MATERIALS -->
+        <div class="page" id="page-study-materials">
+            <div class="container">
+                <h2 class="section-title">📖 Study Materials</h2>
+                <div class="card mb-16" style="padding:12px 16px;">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                        <select id="filterClass" onchange="renderStudyMaterials()" style="padding:8px 12px;border-radius:30px;border:2px solid var(--gray-200);flex:1;min-width:100px;">
+                            <option value="">All Classes</option>
+                        </select>
+                        <select id="filterSubject" onchange="renderStudyMaterials()" style="padding:8px 12px;border-radius:30px;border:2px solid var(--gray-200);flex:1;min-width:100px;">
+                            <option value="">All Subjects</option>
+                        </select>
+                        <select id="filterType" onchange="renderStudyMaterials()" style="padding:8px 12px;border-radius:30px;border:2px solid var(--gray-200);flex:1;min-width:100px;">
+                            <option value="">All Types</option>
+                            <option value="Notes">Notes</option>
+                            <option value="PDF">PDF</option>
+                            <option value="DPP">DPP</option>
+                            <option value="PYQ">PYQ</option>
+                            <option value="MCQ">MCQ</option>
+                            <option value="Video">Video</option>
+                            <option value="Test">Test</option>
+                            <option value="Revision">Revision Sheet</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="studyMaterialList" class="card">
+                    <div class="empty-state">Loading materials...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: NEWS -->
+        <div class="page" id="page-news">
+            <div class="container">
+                <h2 class="section-title">📰 Education News</h2>
+                <div id="newsList" class="card">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: CURRENT AFFAIRS -->
+        <div class="page" id="page-current-affairs">
+            <div class="container">
+                <h2 class="section-title">📅 Current Affairs</h2>
+                <div class="card mb-16" style="padding:12px 16px;">
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button class="btn-sm btn-primary" onclick="filterCA('all')" data-ca-filter="all">All</button>
+                        <button class="btn-sm btn-outline" onclick="filterCA('daily')" data-ca-filter="daily">Daily</button>
+                        <button class="btn-sm btn-outline" onclick="filterCA('weekly')" data-ca-filter="weekly">Weekly</button>
+                        <button class="btn-sm btn-outline" onclick="filterCA('monthly')" data-ca-filter="monthly">Monthly</button>
+                    </div>
+                </div>
+                <div id="caList" class="card">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: TESTS & QUIZZES -->
+        <div class="page" id="page-tests">
+            <div class="container">
+                <h2 class="section-title">🧪 Tests &amp; Quizzes</h2>
+                <div class="grid-3" id="testGrid">
+                    <!-- rendered by JS -->
+                </div>
+                <div id="testPlayView" class="hidden mt-24">
+                    <button class="back-btn" onclick="closeTestPlay()">← Back to Tests</button>
+                    <div id="testPlayContent"></div>
+                </div>
+                <div id="testResultView" class="hidden mt-24">
+                    <button class="back-btn" onclick="closeTestResult()">← Back to Tests</button>
+                    <div id="testResultContent"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: STUDENT DASHBOARD -->
+        <div class="page" id="page-dashboard">
+            <div class="container">
+                <h2 class="section-title">👤 My Dashboard</h2>
+                <div id="dashboardContent">
+                    <!-- rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: SEARCH RESULTS -->
+        <div class="page" id="page-search">
+            <div class="container">
+                <button class="back-btn" onclick="navigateTo('home')">← Back</button>
+                <h2 class="section-title">🔍 Search Results</h2>
+                <div id="searchResults" class="card">
+                    <div class="empty-state">No results found.</div>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- end main-site -->
+
+    <!-- ============================================================ -->
+    <!-- AUTH OVERLAY (login/OTP) -->
+    <!-- ============================================================ -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-box" id="authBox">
+            <!-- Step 1: Mobile Number -->
+            <div id="authStepPhone">
+                <h2>Welcome to Padhaku</h2>
+                <p class="sub">Login to continue your learning journey</p>
+                <label for="mobileInput">Enter your mobile number</label>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                    <span style="font-weight:600;font-size:1rem;color:var(--gray-700);background:var(--gray-100);padding:10px 12px;border-radius:8px;">+91</span>
+                    <input type="tel" id="mobileInput" placeholder="98765 43210" maxlength="10" style="flex:1;" />
+                </div>
+                <div id="phoneError" class="error-msg"></div>
+                <button class="btn-primary gold" id="sendOtpBtn" onclick="sendOTP()">Send OTP</button>
+                <div class="resend" style="margin-top:16px;font-size:0.8rem;color:var(--gray-600);">
+                    By continuing, you agree to our Terms &amp; Privacy Policy.
+                </div>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div id="authStepOtp" style="display:none;">
+                <h2>Verify Your Mobile Number</h2>
+                <p class="sub" id="otpSubText">We have sent a verification code to +91 XXXXX XXXXX</p>
+                <div class="otp-container" id="otpContainer">
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                    <input type="text" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                </div>
+                <div id="otpError" class="error-msg"></div>
+                <button class="btn-primary gold" id="verifyOtpBtn" onclick="verifyOTP()">Verify &amp; Continue</button>
+                <div class="resend" id="resendSection">
+                    <span id="resendTimer">Resend OTP in 30s</span>
+                    <button id="resendBtn" onclick="resendOTP()" disabled>Resend OTP</button>
+                </div>
+                <div class="back-link">
+                    <button onclick="goBackToPhone()">← Go back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ================================================================
+        // SUPABASE CONFIGURATION (replace with your keys)
+        // ================================================================
+        const SUPABASE_URL = 'YOUR_SUPABASE_URL'; // e.g. https://your-project.supabase.co
+        const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+        // ================================================================
+        // DATA STORE (localStorage with fallback defaults) - unchanged
+        // ================================================================
+
+        const DEFAULT_DATA = {
+            classes: [
+                { id: 'c1', name: 'Class 1', subjects: ['Mathematics', 'English', 'EVS', 'Hindi'] },
+                { id: 'c2', name: 'Class 2', subjects: ['Mathematics', 'English', 'EVS', 'Hindi'] },
+                { id: 'c3', name: 'Class 3', subjects: ['Mathematics', 'English', 'EVS', 'Hindi'] },
+                { id: 'c4', name: 'Class 4', subjects: ['Mathematics', 'English', 'EVS', 'Hindi'] },
+                { id: 'c5', name: 'Class 5', subjects: ['Mathematics', 'English', 'EVS', 'Hindi'] },
+                { id: 'c6', name: 'Class 6', subjects: ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'] },
+                { id: 'c7', name: 'Class 7', subjects: ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'] },
+                { id: 'c8', name: 'Class 8', subjects: ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'] },
+                { id: 'c9', name: 'Class 9', subjects: ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'] },
+                { id: 'c10', name: 'Class 10', subjects: ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'] }
+            ],
+            streams: [{
+                id: 'sci',
+                name: 'SCIENCE',
+                icon: '🔬',
+                subjects: ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'English']
+            }, {
+                id: 'com',
+                name: 'COMMERCE',
+                icon: '📊',
+                subjects: ['Accountancy', 'Business Studies', 'Economics', 'Mathematics', 'English']
+            }, {
+                id: 'hum',
+                name: 'HUMANITIES',
+                icon: '📜',
+                subjects: ['History', 'Political Science', 'Geography', 'Economics', 'Sociology', 'Psychology', 'English']
+            }],
+            chapters: {
+                'c6_Mathematics': [
+                    { id: 'ch1', title: 'Knowing Our Numbers', desc: 'Basics of numbers, place value, operations.' },
+                    { id: 'ch2', title: 'Whole Numbers', desc: 'Properties and operations on whole numbers.' },
+                    { id: 'ch3', title: 'Playing with Numbers', desc: 'Factors, multiples, divisibility.' },
+                    { id: 'ch4', title: 'Basic Geometrical Ideas', desc: 'Points, lines, angles, shapes.' },
+                    { id: 'ch5', title: 'Understanding Elementary Shapes', desc: '2D and 3D shapes.' },
+                    { id: 'ch6', title: 'Integers', desc: 'Positive and negative numbers.' },
+                    { id: 'ch7', title: 'Fractions', desc: 'Fractions and operations.' },
+                    { id: 'ch8', title: 'Decimals', desc: 'Decimal numbers and operations.' },
+                    { id: 'ch9', title: 'Data Handling', desc: 'Organizing data.' },
+                    { id: 'ch10', title: 'Mensuration', desc: 'Perimeter and area.' },
+                    { id: 'ch11', title: 'Algebra', desc: 'Introduction to algebra.' },
+                    { id: 'ch12', title: 'Ratio and Proportion', desc: 'Comparing quantities.' },
+                    { id: 'ch13', title: 'Symmetry', desc: 'Symmetrical figures.' },
+                    { id: 'ch14', title: 'Practical Geometry', desc: 'Construction of shapes.' }
+                ],
+                'c6_Science': [
+                    { id: 's1', title: 'Food: Where Does It Come From?', desc: 'Sources of food.' },
+                    { id: 's2', title: 'Components of Food', desc: 'Nutrients and their functions.' },
+                    { id: 's3', title: 'Fibre to Fabric', desc: 'Clothing materials.' },
+                ],
+                'c10_Mathematics': [
+                    { id: 'm1', title: 'Real Numbers', desc: 'Euclid\'s division lemma, irrational numbers.' },
+                    { id: 'm2', title: 'Polynomials', desc: 'Zeroes and coefficients.' },
+                    { id: 'm3', title: 'Pair of Linear Equations in Two Variables', desc: 'Methods of solving.' },
+                ],
+                'c10_Science': [
+                    { id: 'sc1', title: 'Chemical Reactions and Equations', desc: 'Types of reactions.' },
+                    { id: 'sc2', title: 'Acids, Bases and Salts', desc: 'Properties and uses.' },
+                ],
+            },
+            resources: [{
+                id: 'r1',
+                title: 'Class 10 Mathematics: Quadratic Equations',
+                desc: 'Complete notes with solved examples',
+                class: 'Class 10',
+                subject: 'Mathematics',
+                type: 'Notes',
+                tags: ['quadratic', 'algebra'],
+                url: '#'
+            }, {
+                id: 'r2',
+                title: 'Class 11 Physics: Laws of Motion',
+                desc: 'PDF with derivations and practice questions',
+                class: 'Class 11',
+                subject: 'Physics',
+                type: 'PDF',
+                tags: ['motion', 'newton'],
+                url: '#'
+            }, {
+                id: 'r3',
+                title: 'NEET Biology: Human Physiology',
+                desc: 'Video lecture by expert faculty',
+                class: 'NEET',
+                subject: 'Biology',
+                type: 'Video',
+                tags: ['physiology', 'human'],
+                url: 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+            }, {
+                id: 'r4',
+                title: 'JEE Main: Calculus DPP',
+                desc: 'Daily practice problems for calculus',
+                class: 'JEE',
+                subject: 'Mathematics',
+                type: 'DPP',
+                tags: ['calculus', 'jee'],
+                url: '#'
+            }, {
+                id: 'r5',
+                title: 'UPSC Prelims: Indian Polity MCQs',
+                desc: 'Practice questions with explanations',
+                class: 'UPSC',
+                subject: 'General Studies',
+                type: 'MCQ',
+                tags: ['polity', 'upsc'],
+                url: '#'
+            }, {
+                id: 'r6',
+                title: 'Class 12 Chemistry: Organic Reactions',
+                desc: 'Revision sheet with all named reactions',
+                class: 'Class 12',
+                subject: 'Chemistry',
+                type: 'Revision',
+                tags: ['organic', 'reactions'],
+                url: '#'
+            }],
+            news: [
+                { id: 'n1', title: 'CBSE Board Exams 2025 Dates Announced', category: 'Board Exams',
+                date: '2025-01-15' },
+                { id: 'n2', title: 'JEE Main 2025 Session 2 Registration Open', category: 'Competitive Exams',
+                    date: '2025-01-12' },
+                { id: 'n3', title: 'NEET UG 2025 Exam Date Released', category: 'Competitive Exams',
+                date: '2025-01-10' },
+                { id: 'n4', title: 'National Scholarship Portal 2025 Applications Open', category: 'Scholarships',
+                    date: '2025-01-08' },
+                { id: 'n5', title: 'CBSE Introduces New Skill Subjects for Classes 9-12', category: 'CBSE',
+                    date: '2025-01-05' }
+            ],
+            currentAffairs: [
+                { id: 'ca1', title: 'India\'s GDP Growth Projected at 6.5% for 2025-26', category: 'daily',
+                    date: '2025-01-15' },
+                { id: 'ca2', title: 'Union Budget 2025: Key Highlights for Education Sector', category: 'weekly',
+                    date: '2025-01-12' },
+                { id: 'ca3', title: 'New Education Policy 2025 Implementation Updates', category: 'monthly',
+                    date: '2025-01-01' },
+                { id: 'ca4', title: 'ISRO Launches New Satellite for Educational Broadcasting', category: 'daily',
+                    date: '2025-01-14' },
+                { id: 'ca5', title: 'Global Climate Summit 2025: India\'s Commitments', category: 'weekly',
+                    date: '2025-01-10' }
+            ],
+            tests: [{
+                id: 't1',
+                title: 'Class 10 Mathematics: Quadratic Equations',
+                category: 'Class Test',
+                questions: [
+                    { q: 'What is the sum of roots of x² - 5x + 6 = 0?', options: ['5', '-5', '6', '-6'],
+                    correct: 0 },
+                    { q: 'The discriminant of x² - 4x + 4 = 0 is:', options: ['0', '4', '8', '16'], correct: 0 },
+                    { q: 'Which is a quadratic equation?', options: ['x + 2 = 0', 'x² + 2x = 0', '2x = 4',
+                            'x³ = 8'
+                        ], correct: 1 }
+                ]
+            }, {
+                id: 't2',
+                title: 'NEET Biology: Cell Division',
+                category: 'NEET Practice',
+                questions: [
+                    { q: 'Mitosis results in:', options: ['2 diploid cells', '4 haploid cells', '2 haploid cells',
+                            '4 diploid cells'
+                        ], correct: 0 },
+                    { q: 'Meiosis occurs in:', options: ['Somatic cells', 'Germ cells', 'Muscle cells',
+                            'Nerve cells'
+                        ], correct: 1 },
+                    { q: 'Number of chromosomes in human gamete:', options: ['46', '23', '44', '22'],
+                    correct: 1 }
+                ]
+            }, {
+                id: 't3',
+                title: 'UPSC Polity: Fundamental Rights',
+                category: 'UPSC Practice',
+                questions: [
+                    { q: 'How many Fundamental Rights are there in the Indian Constitution?', options: ['6', '7',
+                            '8', '9'
+                        ], correct: 0 },
+                    { q: 'Right to Education is under which Article?', options: ['21A', '14', '19', '32'],
+                        correct: 0 },
+                    { q: 'Which Fundamental Right is known as the "Heart and Soul" of the Constitution?',
+                        options: ['Right to Equality', 'Right to Freedom', 'Right to Constitutional Remedies',
+                            'Right to Education'
+                        ], correct: 2 }
+                ]
+            }],
+            chapterResources: {}
+        };
+
+        // ----- load / save helpers (unchanged) -----
+        function loadData() {
+            try {
+                const raw = localStorage.getItem('padhaku_data');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const merged = { ...DEFAULT_DATA };
+                    for (let key in parsed) {
+                        if (Array.isArray(parsed[key])) {
+                            merged[key] = parsed[key];
+                        } else if (typeof parsed[key] === 'object' && parsed[key] !== null) {
+                            merged[key] = { ...merged[key], ...parsed[key] };
+                        } else {
+                            merged[key] = parsed[key];
+                        }
+                    }
+                    if (!merged.chapters) merged.chapters = {};
+                    if (!merged.chapterResources) merged.chapterResources = {};
+                    return merged;
+                }
+            } catch (e) { console.warn('Data load error', e); }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('padhaku_data', JSON.stringify(data));
+            } catch (e) { console.warn('Save error', e); }
+        }
+
+        let data = loadData();
+
+        // ----- helpers (unchanged) -----
+        function genId() { return Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
+
+        function showToast(msg, type = '') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast ' + type;
+            t.classList.remove('hidden');
+            clearTimeout(t._timeout);
+            t._timeout = setTimeout(() => t.classList.add('hidden'), 2800);
+        }
+
+        // ================================================================
+        // NAVIGATION SYSTEM (unchanged, but we remove admin page)
+        // ================================================================
+
+        let currentPage = 'home';
+        let navHistory = [];
+
+        function navigateTo(page, params) {
+            closeMobileNav();
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) {
+                target.classList.add('active');
+                currentPage = page;
+                window.location.hash = page;
+            } else {
+                document.getElementById('page-home').classList.add('active');
+                currentPage = 'home';
+                window.location.hash = 'home';
+            }
+            document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(a => {
+                a.classList.toggle('active', a.dataset.page === page);
+            });
+            document.querySelectorAll('.bottom-nav .bnav button').forEach(b => {
+                b.classList.toggle('active', b.dataset.page === page);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderPage(page);
+        }
+
+        function renderPage(page) {
+            switch (page) {
+                case 'home':
+                    renderHome();
+                    break;
+                case 'classes1-10':
+                    renderClasses1to10();
+                    break;
+                case 'classes11-12':
+                    renderClasses11to12();
+                    break;
+                case 'class-view':
+                    break;
+                case 'exams':
+                    renderExams();
+                    break;
+                case 'roadmaps':
+                    renderRoadmaps();
+                    break;
+                case 'study-materials':
+                    renderStudyMaterials();
+                    break;
+                case 'news':
+                    renderNews();
+                    break;
+                case 'current-affairs':
+                    renderCurrentAffairs();
+                    break;
+                case 'tests':
+                    renderTests();
+                    break;
+                case 'dashboard':
+                    renderDashboard();
+                    break;
+            }
+        }
+
+        // ----- nav event binding -----
+        document.querySelectorAll('.nav-links a, .nav-links-mobile a').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = a.dataset.page;
+                if (page) navigateTo(page);
+            });
+        });
+        document.querySelectorAll('.bottom-nav .bnav button').forEach(b => {
+            b.addEventListener('click', () => {
+                const page = b.dataset.page;
+                if (page) navigateTo(page);
+            });
+        });
+
+        // hamburger
+        const hamburger = document.getElementById('hamburger');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileNavOverlay.classList.toggle('open');
+        });
+
+        function closeMobileNav() {
+            hamburger.classList.remove('open');
+            mobileNavOverlay.classList.remove('open');
+        }
+
+        // ================================================================
+        // ROUTER (hash-based) - admin routes removed
+        // ================================================================
+
+        function route() {
+            const hash = window.location.hash.slice(1) || 'home';
+            if (hash.startsWith('class-') || hash.startsWith('stream-')) {
+                const parts = hash.split('/');
+                const classId = parts[0].replace('class-', '');
+                const subjectId = parts[1] ? decodeURIComponent(parts[1]) : null;
+                const chapterId = parts[2] ? decodeURIComponent(parts[2]) : null;
+                navigateTo('class-view');
+                renderClassView(classId, subjectId, chapterId);
+                return;
+            }
+            if (document.getElementById('page-' + hash)) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        window.addEventListener('hashchange', route);
+
+        // ================================================================
+        // AUTHENTICATION - Supabase Phone Auth
+        // ================================================================
+
+        let supabaseClient = null;
+        let currentMobile = '';
+        let otpTimer = null;
+        let otpTimeout = 30;
+
+        // Initialize Supabase if keys are provided
+        function initSupabase() {
+            if (SUPABASE_URL !== 'YOUR_SUPABASE_URL' && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY') {
+                try {
+                    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                    console.log('Supabase initialized.');
+                } catch (e) {
+                    console.warn('Supabase init error:', e);
+                }
+            } else {
+                console.warn('Supabase keys not configured. Using demo mode (no real OTP).');
+            }
+        }
+
+        // Check existing session
+        async function checkSession() {
+            if (supabaseClient) {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (session) {
+                    // User is logged in
+                    return true;
+                }
+            }
+            // Fallback: check localStorage flag (for demo)
+            if (localStorage.getItem('padhaku_auth') === 'true') {
+                return true;
+            }
+            return false;
+        }
+
+        // Show main site, hide auth overlay
+        function showMainSite() {
+            document.getElementById('mainSite').classList.add('visible');
+            document.getElementById('authOverlay').classList.add('hidden');
+        }
+
+        // Hide main site, show auth overlay
+        function showAuthOverlay() {
+            document.getElementById('mainSite').classList.remove('visible');
+            document.getElementById('authOverlay').classList.remove('hidden');
+        }
+
+        // Logout function
+        async function logout() {
+            if (supabaseClient) {
+                await supabaseClient.auth.signOut();
+            }
+            localStorage.removeItem('padhaku_auth');
+            showAuthOverlay();
+            // reset UI to phone step
+            document.getElementById('authStepPhone').style.display = 'block';
+            document.getElementById('authStepOtp').style.display = 'none';
+            document.getElementById('mobileInput').value = '';
+            document.getElementById('phoneError').textContent = '';
+            document.getElementById('otpError').textContent = '';
+            document.getElementById('sendOtpBtn').disabled = false;
+            document.getElementById('verifyOtpBtn').disabled = false;
+            document.getElementById('resendBtn').disabled = true;
+            document.getElementById('resendTimer').textContent = 'Resend OTP in 30s';
+            // Clear OTP inputs
+            document.querySelectorAll('#otpContainer input').forEach(inp => inp.value = '');
+            showToast('Logged out successfully.');
+            // Also reset navigation to home
+            navigateTo('home');
+        }
+
+        // Send OTP
+        async function sendOTP() {
+            const mobile = document.getElementById('mobileInput').value.trim();
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                document.getElementById('phoneError').textContent = 'Please enter a valid 10-digit mobile number.';
+                return;
+            }
+            document.getElementById('phoneError').textContent = '';
+            const fullNumber = '+91' + mobile;
+            currentMobile = mobile;
+
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient.auth.signInWithOtp({
+                        phone: fullNumber,
+                    });
+                    if (error) {
+                        document.getElementById('phoneError').textContent = error.message;
+                        return;
+                    }
+                    // OTP sent
+                    showToast('OTP sent to ' + fullNumber, 'success');
+                } catch (e) {
+                    document.getElementById('phoneError').textContent = 'Failed to send OTP. Please try again.';
+                    return;
+                }
+            } else {
+                // Demo mode: simulate OTP sending
+                showToast('Demo: OTP sent to ' + fullNumber + ' (use 123456)', 'success');
+                // Store a fake OTP in memory for demo
+                window._demoOtp = '123456';
+            }
+
+            // Switch to OTP step
+            document.getElementById('authStepPhone').style.display = 'none';
+            document.getElementById('authStepOtp').style.display = 'block';
+            document.getElementById('otpSubText').textContent = 'We have sent a verification code to +91 ' + mobile.slice(0, 5) +
+                ' XXXXX';
+
+            // Start timer for resend
+            startResendTimer();
+            // Focus first OTP input
+            document.querySelector('#otpContainer input').focus();
+        }
+
+        // Resend OTP
+        async function resendOTP() {
+            // Disable resend button and restart timer
+            document.getElementById('resendBtn').disabled = true;
+            document.getElementById('resendTimer').textContent = 'Resend OTP in 30s';
+            otpTimeout = 30;
+            // Clear OTP inputs
+            document.querySelectorAll('#otpContainer input').forEach(inp => inp.value = '');
+            document.getElementById('otpError').textContent = '';
+            // Resend OTP
+            await sendOTP(); // This will re-trigger the OTP send
+        }
+
+        // Start timer for resend
+        function startResendTimer() {
+            otpTimeout = 30;
+            const timerEl = document.getElementById('resendTimer');
+            const btn = document.getElementById('resendBtn');
+            btn.disabled = true;
+            const interval = setInterval(() => {
+                otpTimeout--;
+                timerEl.textContent = `Resend OTP in ${otpTimeout}s`;
+                if (otpTimeout <= 0) {
+                    clearInterval(interval);
+                    btn.disabled = false;
+                    timerEl.textContent = 'Resend OTP';
+                }
+            }, 1000);
+        }
+
+        // Verify OTP
+        async function verifyOTP() {
+            const otpInputs = document.querySelectorAll('#otpContainer input');
+            let otp = '';
+            otpInputs.forEach(inp => otp += inp.value);
+            if (otp.length !== 6) {
+                document.getElementById('otpError').textContent = 'Please enter the 6-digit OTP.';
+                return;
+            }
+            document.getElementById('otpError').textContent = '';
+            document.getElementById('verifyOtpBtn').disabled = true;
+
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient.auth.verifyOtp({
+                        phone: '+91' + currentMobile,
+                        token: otp,
+                        type: 'sms',
+                    });
+                    if (error) {
+                        document.getElementById('otpError').textContent = 'Invalid OTP. Please try again.';
+                        document.getElementById('verifyOtpBtn').disabled = false;
+                        return;
+                    }
+                    // Success
+                    showToast('Verification successful!', 'success');
+                    localStorage.setItem('padhaku_auth', 'true');
+                    // Store user info (mobile)
+                    localStorage.setItem('padhaku_user_mobile', currentMobile);
+                    showMainSite();
+                    // Reset UI
+                    document.getElementById('verifyOtpBtn').disabled = false;
+                } catch (e) {
+                    document.getElementById('otpError').textContent = 'Verification failed. Please try again.';
+                    document.getElementById('verifyOtpBtn').disabled = false;
+                }
+            } else {
+                // Demo mode: check against stored OTP
+                if (otp === window._demoOtp) {
+                    showToast('Verification successful!', 'success');
+                    localStorage.setItem('padhaku_auth', 'true');
+                    localStorage.setItem('padhaku_user_mobile', currentMobile);
+                    showMainSite();
+                } else {
+                    document.getElementById('otpError').textContent = 'Invalid OTP. Please try again.';
+                    document.getElementById('verifyOtpBtn').disabled = false;
+                }
+            }
+        }
+
+        // Go back to phone step
+        function goBackToPhone() {
+            document.getElementById('authStepPhone').style.display = 'block';
+            document.getElementById('authStepOtp').style.display = 'none';
+            document.getElementById('otpError').textContent = '';
+            document.getElementById('phoneError').textContent = '';
+            // Clear OTP inputs
+            document.querySelectorAll('#otpContainer input').forEach(inp => inp.value = '');
+            // Stop timer if any
+            if (otpTimer) clearInterval(otpTimer);
+        }
+
+        // ================================================================
+        // CLASS VIEW RENDERER (unchanged)
+        // ================================================================
+
+        function renderClassView(classId, subjectId, chapterId) {
+            const container = document.getElementById('classViewContent');
+            // Check if it's a virtual stream class
+            let classObj = data.classes.find(c => c.id === classId);
+            if (!classObj && classId.startsWith('stream-')) {
+                // Virtual stream
+                const streamId = classId.replace('stream-', '');
+                const stream = data.streams.find(s => s.id === streamId);
+                if (stream) {
+                    classObj = {
+                        id: classId,
+                        name: stream.name + ' (Classes 11-12)',
+                        subjects: stream.subjects,
+                        isStream: true
+                    };
+                }
+            }
+            if (!classObj) {
+                container.innerHTML = `<div class="empty-state">Class not found.</div>`;
+                return;
+            }
+
+            let breadcrumb = `<div class="breadcrumb">
+                <a onclick="navigateTo('classes1-10')">Home</a>
+                <span class="sep">›</span>
+                <a onclick="navigateTo('classes1-10')">Classes</a>
+                <span class="sep">›</span>
+                <span class="current">${classObj.name}</span>
+            </div>`;
+
+            if (subjectId) {
+                const subjectName = subjectId;
+                const chapters = getChaptersForSubject(classObj.id, subjectName);
+                breadcrumb = `<div class="breadcrumb">
+                    <a onclick="navigateTo('classes1-10')">Home</a>
+                    <span class="sep">›</span>
+                    <a onclick="navigateTo('classes1-10')">Classes</a>
+                    <span class="sep">›</span>
+                    <a onclick="navigateToHash('class-${classId}')">${classObj.name}</a>
+                    <span class="sep">›</span>
+                    <span class="current">${subjectName}</span>
+                </div>`;
+                if (chapterId) {
+                    const chapter = chapters.find(ch => ch.id === chapterId);
+                    if (!chapter) {
+                        container.innerHTML = breadcrumb + `<div class="empty-state">Chapter not found.</div>`;
+                        return;
+                    }
+                    breadcrumb = `<div class="breadcrumb">
+                        <a onclick="navigateTo('classes1-10')">Home</a>
+                        <span class="sep">›</span>
+                        <a onclick="navigateTo('classes1-10')">Classes</a>
+                        <span class="sep">›</span>
+                        <a onclick="navigateToHash('class-${classId}')">${classObj.name}</a>
+                        <span class="sep">›</span>
+                        <a onclick="navigateToHash('class-${classId}/${encodeURIComponent(subjectName)}')">${subjectName}</a>
+                        <span class="sep">›</span>
+                        <span class="current">${chapter.title}</span>
+                    </div>`;
+                    container.innerHTML = breadcrumb + renderChapterPage(classObj, subjectName, chapter);
+                    return;
+                }
+                container.innerHTML = breadcrumb + renderSubjectPage(classObj, subjectName, chapters);
+                return;
+            }
+
+            container.innerHTML = breadcrumb + renderClassPage(classObj);
+        }
+
+        function navigateToHash(hash) {
+            window.location.hash = hash;
+        }
+
+        function getChaptersForSubject(classId, subjectName) {
+            const key = classId + '_' + subjectName;
+            if (data.chapters[key]) return data.chapters[key];
+            const dummyChapters = [];
+            for (let i = 1; i <= 5; i++) {
+                dummyChapters.push({
+                    id: 'ch' + i,
+                    title: subjectName + ' Chapter ' + i,
+                    desc: 'Description for ' + subjectName + ' Chapter ' + i
+                });
+            }
+            data.chapters[key] = dummyChapters;
+            saveData();
+            return dummyChapters;
+        }
+
+        function renderClassPage(classObj) {
+            let totalChapters = 0;
+            let totalNotes = 0,
+                totalVideos = 0,
+                totalTests = 0;
+            const subjects = classObj.subjects;
+            subjects.forEach(sub => {
+                const chs = getChaptersForSubject(classObj.id, sub);
+                totalChapters += chs.length;
+                totalNotes += chs.length * 2;
+                totalVideos += chs.length;
+                totalTests += Math.floor(chs.length / 2);
+            });
+
+            let html = `
+                <div class="class-header">
+                    <h1>${classObj.name}</h1>
+                    <p>Complete Study Material for ${classObj.name} Students</p>
+                    <div class="class-stats">
+                        <div class="stat"><span class="num">${subjects.length}</span> Subjects</div>
+                        <div class="stat"><span class="num">${totalChapters}</span> Total Chapters</div>
+                        <div class="stat"><span class="num">${totalNotes}</span> Notes</div>
+                        <div class="stat"><span class="num">${totalVideos}</span> Videos</div>
+                        <div class="stat"><span class="num">${totalTests}</span> Practice Tests</div>
+                        <div class="stat"><span class="num">${totalChapters * 2}</span> DPPs</div>
+                        <div class="stat"><span class="num">${totalChapters}</span> Previous Questions</div>
+                    </div>
+                    <button class="btn-primary gold mt-16" onclick="navigateTo('classes1-10')">← Back to Classes</button>
+                </div>
+                <h3 style="color:var(--navy);margin-bottom:12px;">📚 Subjects</h3>
+                <div class="grid-3" style="margin-bottom:24px;">
+            `;
+            subjects.forEach(sub => {
+                const chs = getChaptersForSubject(classObj.id, sub);
+                html += `
+                    <div class="subject-card" onclick="navigateToHash('class-${classObj.id}/${encodeURIComponent(sub)}')">
+                        <div class="subj-name">${sub}</div>
+                        <div class="subj-desc">Chapters: ${chs.length}</div>
+                        <div class="subj-stats">
+                            <span>📄 ${chs.length * 2} Notes</span>
+                            <span>🎥 ${chs.length} Videos</span>
+                            <span>📝 ${chs.length * 2} DPP</span>
+                            <span>🧪 ${Math.floor(chs.length/2)} Tests</span>
+                        </div>
+                        <button class="btn-sm btn-primary" style="margin-top:8px;">View Subject →</button>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+
+            html += `
+                <div class="card" style="padding:20px;">
+                    <h4 style="color:var(--navy);">📖 ${classObj.name} Study Guide</h4>
+                    <ul style="margin-left:20px;color:var(--gray-700);">
+                        <li>What to study in ${classObj.name}?</li>
+                        <li>Subject-wise preparation strategy</li>
+                        <li>Important chapters and topics</li>
+                        <li>Recommended study timetable</li>
+                        <li>Revision strategy and exam tips</li>
+                        <li>Frequently asked questions</li>
+                    </ul>
+                </div>
+            `;
+            return html;
+        }
+
+        function renderSubjectPage(classObj, subjectName, chapters) {
+            let html = `
+                <div class="class-header" style="background:var(--navy-light);">
+                    <h1>${classObj.name} ${subjectName}</h1>
+                    <p>Explore chapters and learning resources for ${subjectName}.</p>
+                    <button class="btn-primary gold mt-16" onclick="navigateToHash('class-${classObj.id}')">← Back to Subjects</button>
+                </div>
+                <h3 style="color:var(--navy);margin-bottom:12px;">📖 Chapters</h3>
+                <div class="grid-2">
+            `;
+            chapters.forEach(ch => {
+                html += `
+                    <div class="card card-clickable" onclick="navigateToHash('class-${classObj.id}/${encodeURIComponent(subjectName)}/${ch.id}')">
+                        <div style="font-weight:700;color:var(--navy);">${ch.title}</div>
+                        <div style="font-size:0.85rem;color:var(--gray-600);">${ch.desc}</div>
+                        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+                            <span class="badge-gold">📄 Notes</span>
+                            <span class="badge-gold">🎥 Videos</span>
+                            <span class="badge-gold">📝 DPP</span>
+                            <span class="badge-gold">🧪 Test</span>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        function renderChapterPage(classObj, subjectName, chapter) {
+            const chapterId = chapter.id;
+            const resKey = classObj.id + '_' + subjectName + '_' + chapterId;
+            if (!data.chapterResources[resKey]) {
+                data.chapterResources[resKey] = {
+                    videos: [
+                        { title: chapter.title + ' - Introduction', teacher: 'Expert Faculty', duration: '12:34',
+                            embed: 'https://www.youtube.com/embed/dQw4w9WgXcQ' },
+                        { title: chapter.title + ' - Advanced Concepts', teacher: 'Senior Teacher',
+                            duration: '20:15', embed: 'https://www.youtube.com/embed/dQw4w9WgXcQ' }
+                    ],
+                    notes: [
+                        { title: 'Detailed Notes', type: 'PDF', url: '#' },
+                        { title: 'Short Notes', type: 'PDF', url: '#' },
+                        { title: 'Revision Notes', type: 'PDF', url: '#' }
+                    ],
+                    practice: [
+                        { title: 'MCQs', count: 15 },
+                        { title: 'Very Short Answer', count: 10 },
+                        { title: 'Short Answer', count: 8 },
+                        { title: 'Long Answer', count: 5 }
+                    ],
+                    dpps: [
+                        { title: 'DPP 1', questions: 10 },
+                        { title: 'DPP 2', questions: 10 },
+                        { title: 'DPP 3', questions: 10 },
+                        { title: 'DPP 4', questions: 10 }
+                    ],
+                    pyqs: [
+                        { year: 2023, difficulty: 'Easy', question: 'Sample PYQ 1' },
+                        { year: 2022, difficulty: 'Medium', question: 'Sample PYQ 2' },
+                        { year: 2021, difficulty: 'Hard', question: 'Sample PYQ 3' }
+                    ],
+                    tests: [
+                        { title: '10 Questions', count: 10 },
+                        { title: '20 Questions', count: 20 },
+                        { title: '30 Questions', count: 30 }
+                    ]
+                };
+                saveData();
+            }
+            const res = data.chapterResources[resKey];
+
+            let html = `
+                <div class="chapter-header">
+                    <h2>${classObj.name} ${subjectName}</h2>
+                    <div class="sub">Chapter ${chapter.id.replace('ch','')} – ${chapter.title}</div>
+                    <div class="desc">${chapter.desc}</div>
+                    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+                        <button class="btn-sm btn-primary gold" onclick="navigateToHash('class-${classObj.id}/${encodeURIComponent(subjectName)}')">← Back to Chapters</button>
+                        <button class="bookmark-btn" onclick="toggleBookmark(this)">🔖</button>
+                        <button class="btn-sm btn-outline" onclick="showToast('Marked as completed')">✅ Mark as Completed</button>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--gray-600);">
+                            <span>Progress: 65%</span>
+                            <span>3/5 sections completed</span>
+                        </div>
+                        <div class="progress-bar"><div class="fill" style="width:65%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>📖 Chapter Overview</h3>
+                    <p>${chapter.desc}</p>
+                    <ul style="margin-left:20px;color:var(--gray-700);">
+                        <li><strong>Learning Objectives:</strong> Understand the fundamental concepts of ${chapter.title}.</li>
+                        <li><strong>Important Concepts:</strong> Key definitions, formulas, and applications.</li>
+                        <li><strong>Key Points:</strong> Summary of the chapter.</li>
+                    </ul>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>🎥 Video Lectures</h3>
+                    <div class="video-grid">
+                        ${res.videos.map(v => `
+                            <div class="video-card">
+                                <div class="thumb">▶</div>
+                                <div class="info">
+                                    <div class="title">${v.title}</div>
+                                    <div class="meta">${v.teacher} · ${v.duration}</div>
+                                    <button class="btn-sm btn-primary" onclick="showToast('Playing video...')">Watch Video</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>📚 Notes</h3>
+                    <div class="resource-block">
+                        ${res.notes.map(n => `
+                            <div class="item">
+                                <span>${n.title}</span>
+                                <div>
+                                    <button class="btn-sm btn-primary" onclick="showToast('Reading notes...')">Read Notes</button>
+                                    <button class="btn-sm btn-outline" onclick="showToast('Downloading PDF...')">Download PDF</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>📝 Practice Questions</h3>
+                    <div class="btn-group">
+                        ${res.practice.map(p => `
+                            <button class="btn-sm btn-outline" onclick="showToast('Starting ${p.title} practice')">${p.title} (${p.count})</button>
+                        `).join('')}
+                        <button class="btn-sm btn-primary gold" onclick="showToast('Starting practice...')">Start Practice</button>
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>🎯 DPP (Daily Practice Problems)</h3>
+                    <div class="resource-block">
+                        ${res.dpps.map(d => `
+                            <div class="item">
+                                <span>${d.title} (${d.questions} questions)</span>
+                                <div>
+                                    <button class="btn-sm btn-primary" onclick="showToast('Attempting ${d.title}')">Attempt</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>📑 Previous Year Questions</h3>
+                    <div class="resource-block">
+                        ${res.pyqs.map(p => `
+                            <div class="item">
+                                <span>${p.question} (${p.year}) - ${p.difficulty}</span>
+                                <button class="btn-sm btn-outline" onclick="showToast('View solution')">Solution</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>🧪 Chapter Test</h3>
+                    <div class="btn-group">
+                        ${res.tests.map(t => `
+                            <button class="btn-sm btn-primary" onclick="showToast('Starting ${t.title}')">${t.title}</button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="chapter-section">
+                    <h3>🔍 Search within this chapter</h3>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" placeholder="Search topics..." style="flex:1;padding:8px 14px;border:2px solid var(--gray-200);border-radius:30px;" />
+                        <button class="btn-sm btn-primary" onclick="showToast('Search feature coming soon')">Search</button>
+                    </div>
+                </div>
+            `;
+            return html;
+        }
+
+        // ================================================================
+        // RENDER FUNCTIONS (unchanged except dashboard now has logout)
+        // ================================================================
+
+        function renderHome() {
+            // latest materials
+            const container = document.getElementById('homeLatestMaterials');
+            const recent = data.resources.slice(-5).reverse();
+            if (recent.length === 0) {
+                container.innerHTML = '<div class="empty-state">📭 No materials available yet.</div>';
+            } else {
+                container.innerHTML = recent.map(r =>
+                    `<div class="resource-item">
+                        <div class="icon">${r.type === 'Video' ? '🎥' : r.type === 'PDF' ? '📄' : r.type === 'DPP' ? '📝' : r.type === 'MCQ' ? '🧠' : r.type === 'Test' ? '🏆' : '📖'}</div>
+                        <div class="info"><div class="title">${r.title}</div><div class="meta">${r.class} · ${r.subject} · ${r.type}</div></div>
+                        <span class="tag">${r.type}</span>
+                    </div>`
+                ).join('');
+            }
+
+            // latest news
+            const newsContainer = document.getElementById('homeLatestNews');
+            const latestNews = data.news.slice(-4).reverse();
+            if (latestNews.length === 0) {
+                newsContainer.innerHTML = '<div class="empty-state">📰 No news available.</div>';
+            } else {
+                newsContainer.innerHTML = latestNews.map(n =>
+                    `<div class="news-item">
+                        <div class="title">${n.title}</div>
+                        <div class="meta"><span class="cat">${n.category}</span> ${n.date}</div>
+                    </div>`
+                ).join('');
+            }
+
+            // roadmaps
+            const rmContainer = document.getElementById('homeRoadmaps');
+            rmContainer.innerHTML = data.roadmaps.slice(0, 3).map(r =>
+                `<div class="roadmap-card card card-clickable" onclick="navigateTo('roadmaps')">
+                    <div class="title">🗺️ ${r.title}</div>
+                    <div class="desc">${r.desc}</div>
+                    <div class="steps">${r.steps.slice(0, 3).map(s => `<span>${s}</span>`).join('')} ${r.steps.length > 3 ? '<span>+more</span>' : ''}</div>
+                </div>`
+            ).join('');
+        }
+
+        function renderClasses1to10() {
+            const grid = document.getElementById('classGrid');
+            grid.innerHTML = data.classes.map(c =>
+                `<div class="card card-clickable" onclick="navigateToHash('class-${c.id}')">
+                    <div class="num">${c.name.replace('Class ','')}</div>
+                    <div class="label">${c.name}</div>
+                    <div style="font-size:0.7rem;color:var(--gray-500);">${c.subjects.length} subjects</div>
+                </div>`
+            ).join('');
+        }
+
+        function renderClasses11to12() {
+            const grid = document.getElementById('streamGrid');
+            grid.innerHTML = data.streams.map(s =>
+                `<div class="card card-clickable" onclick="showStreamDetail('${s.id}')">
+                    <div class="icon">${s.icon}</div>
+                    <div class="label">${s.name}</div>
+                    <div style="font-size:0.7rem;color:var(--gray-500);">${s.subjects.length} subjects</div>
+                </div>`
+            ).join('');
+        }
+
+        function showStreamDetail(streamId) {
+            const stream = data.streams.find(s => s.id === streamId);
+            if (!stream) return;
+            const virtualClass = {
+                id: 'stream-' + streamId,
+                name: stream.name + ' (Classes 11-12)',
+                subjects: stream.subjects
+            };
+            window.virtualClass = virtualClass;
+            navigateToHash('stream-' + streamId);
+        }
+
+        // Override router to handle stream- routes (already done above)
+
+        function renderExams() {
+            const grid = document.getElementById('examGrid');
+            grid.innerHTML = data.exams.map(e =>
+                `<div class="card card-clickable" onclick="openExamDetail('${e.id}')">
+                    <div class="icon">${e.icon}</div>
+                    <div class="label">${e.name}</div>
+                    <div class="sub">${e.sub}</div>
+                </div>`
+            ).join('');
+            document.getElementById('examDetailView').classList.add('hidden');
+        }
+
+        function openExamDetail(id) {
+            const exam = data.exams.find(e => e.id === id);
+            if (!exam) return;
+            const view = document.getElementById('examDetailView');
+            view.classList.remove('hidden');
+            const content = document.getElementById('examDetailContent');
+            const resources = data.resources.filter(r => r.class && r.class.includes(exam.name));
+            content.innerHTML = `
+                <h3 style="color:var(--navy);">${exam.icon} ${exam.name}</h3>
+                <p style="color:var(--gray-600);margin-bottom:12px;">${exam.sub}</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+                    <span class="subject-chip" style="background:var(--gold);color:var(--navy);">📖 Syllabus</span>
+                    <span class="subject-chip">📄 PYQs</span>
+                    <span class="subject-chip">🧪 Mock Tests</span>
+                    <span class="subject-chip">🗺️ Roadmap</span>
+                </div>
+                <h5 style="color:var(--navy);font-size:0.9rem;">📚 Study Resources</h5>
+                ${resources.length === 0 ? '<p style="color:var(--gray-500);">No resources yet for this exam.</p>' :
+                    resources.map(r => `<div class="resource-item"><div class="icon">${r.type === 'Video' ? '🎥' : '📄'}</div><div class="info"><div class="title">${r.title}</div><div class="meta">${r.subject} · ${r.type}</div></div></div>`).join('')}
+                <div style="margin-top:16px;background:var(--gray-50);padding:16px;border-radius:var(--radius);">
+                    <h5 style="color:var(--navy);">📅 Preparation Roadmap</h5>
+                    <ul style="margin-left:20px;color:var(--gray-700);">
+                        ${data.roadmaps.filter(r => r.title.includes(exam.name)).length > 0 ?
+                            data.roadmaps.filter(r => r.title.includes(exam.name))[0].steps.map(s => `<li>${s}</li>`).join('') :
+                            '<li>Roadmap coming soon.</li>'}
+                    </ul>
+                </div>
+            `;
+            view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeExamDetail() {
+            document.getElementById('examDetailView').classList.add('hidden');
+        }
+
+        function renderRoadmaps() {
+            const grid = document.getElementById('roadmapGrid');
+            grid.innerHTML = data.roadmaps.map(r =>
+                `<div class="card card-clickable" onclick="openRoadmapDetail('${r.id}')">
+                    <div class="title">🗺️ ${r.title}</div>
+                    <div class="desc">${r.desc}</div>
+                    <div class="steps">${r.steps.map(s => `<span>${s}</span>`).join('')}</div>
+                </div>`
+            ).join('');
+            document.getElementById('roadmapDetailView').classList.add('hidden');
+        }
+
+        function openRoadmapDetail(id) {
+            const roadmap = data.roadmaps.find(r => r.id === id);
+            if (!roadmap) return;
+            const view = document.getElementById('roadmapDetailView');
+            view.classList.remove('hidden');
+            const content = document.getElementById('roadmapDetailContent');
+            content.innerHTML = `
+                <h3 style="color:var(--navy);">🗺️ ${roadmap.title}</h3>
+                <p style="color:var(--gray-600);margin-bottom:12px;">${roadmap.desc}</p>
+                <div style="background:var(--gray-50);padding:16px;border-radius:var(--radius);">
+                    <h5 style="color:var(--navy);">📅 Timeline</h5>
+                    <ul style="margin-left:20px;color:var(--gray-700);">
+                        ${roadmap.steps.map(s => `<li>${s}</li>`).join('')}
+                    </ul>
+                </div>
+                <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <span class="badge-gold">📖 Notes</span>
+                    <span class="badge-gold">🎥 Videos</span>
+                    <span class="badge-gold">📝 DPP</span>
+                    <span class="badge-gold">🧪 Tests</span>
+                </div>
+            `;
+            view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeRoadmapDetail() {
+            document.getElementById('roadmapDetailView').classList.add('hidden');
+        }
+
+        function renderStudyMaterials() {
+            const classSelect = document.getElementById('filterClass');
+            const subjectSelect = document.getElementById('filterSubject');
+            const currentClass = classSelect.value;
+            const currentSubject = subjectSelect.value;
+            const currentType = document.getElementById('filterType').value;
+
+            const classes = [...new Set(data.resources.map(r => r.class).filter(Boolean))];
+            classSelect.innerHTML = `<option value="">All Classes</option>${classes.map(c => `<option value="${c}" ${c === currentClass ? 'selected' : ''}>${c}</option>`).join('')}`;
+
+            const subjects = [...new Set(data.resources.map(r => r.subject).filter(Boolean))];
+            subjectSelect.innerHTML = `<option value="">All Subjects</option>${subjects.map(s => `<option value="${s}" ${s === currentSubject ? 'selected' : ''}>${s}</option>`).join('')}`;
+
+            let filtered = data.resources;
+            if (currentClass) filtered = filtered.filter(r => r.class === currentClass);
+            if (currentSubject) filtered = filtered.filter(r => r.subject === currentSubject);
+            if (currentType) filtered = filtered.filter(r => r.type === currentType);
+
+            const container = document.getElementById('studyMaterialList');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">📭 No resources match your filters.</div>';
+            } else {
+                container.innerHTML = filtered.map(r =>
+                    `<div class="resource-item">
+                        <div class="icon">${r.type === 'Video' ? '🎥' : r.type === 'PDF' ? '📄' : r.type === 'DPP' ? '📝' : r.type === 'MCQ' ? '🧠' : r.type === 'Test' ? '🏆' : '📖'}</div>
+                        <div class="info"><div class="title">${r.title}</div><div class="meta">${r.class || 'General'} · ${r.subject || ''} · ${r.type}</div></div>
+                        <span class="tag">${r.type}</span>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        function renderNews() {
+            const container = document.getElementById('newsList');
+            if (data.news.length === 0) {
+                container.innerHTML = '<div class="empty-state">📰 No news available.</div>';
+            } else {
+                container.innerHTML = data.news.map(n =>
+                    `<div class="news-item">
+                        <div class="title">${n.title}</div>
+                        <div class="meta"><span class="cat">${n.category}</span> ${n.date}</div>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        let caFilter = 'all';
+
+        function filterCA(type) {
+            caFilter = type;
+            document.querySelectorAll('[data-ca-filter]').forEach(b => {
+                b.className = b.dataset.caFilter === type ? 'btn-sm btn-primary' : 'btn-sm btn-outline';
+            });
+            renderCurrentAffairs();
+        }
+
+        function renderCurrentAffairs() {
+            const container = document.getElementById('caList');
+            let items = data.currentAffairs;
+            if (caFilter !== 'all') {
+                items = items.filter(ca => ca.category === caFilter);
+            }
+            if (items.length === 0) {
+                container.innerHTML = '<div class="empty-state">📅 No current affairs available.</div>';
+            } else {
+                container.innerHTML = items.map(ca =>
+                    `<div class="ca-card">
+                        <div class="title">${ca.title}</div>
+                        <div class="date">${ca.category.toUpperCase()} · ${ca.date}</div>
+                    </div>`
+                ).join('');
+            }
+        }
+
+        let currentTest = null;
+        let testAnswers = {};
+        let testSubmitted = false;
+
+        function renderTests() {
+            const grid = document.getElementById('testGrid');
+            grid.innerHTML = data.tests.map(t =>
+                `<div class="card card-clickable" onclick="startTest('${t.id}')">
+                    <div style="font-size:1.6rem;text-align:center;">🧪</div>
+                    <div style="font-weight:700;color:var(--navy);text-align:center;">${t.title}</div>
+                    <div style="font-size:0.8rem;color:var(--gray-600);text-align:center;">${t.category} · ${t.questions.length} questions</div>
+                </div>`
+            ).join('');
+            document.getElementById('testPlayView').classList.add('hidden');
+            document.getElementById('testResultView').classList.add('hidden');
+        }
+
+        function startTest(id) {
+            const test = data.tests.find(t => t.id === id);
+            if (!test) return;
+            currentTest = test;
+            testAnswers = {};
+            testSubmitted = false;
+            const view = document.getElementById('testPlayView');
+            view.classList.remove('hidden');
+            document.getElementById('testResultView').classList.add('hidden');
+            const content = document.getElementById('testPlayContent');
+            content.innerHTML = `
+                <h3 style="color:var(--navy);">🧪 ${test.title}</h3>
+                <p style="color:var(--gray-600);margin-bottom:12px;">${test.category} · ${test.questions.length} questions</p>
+                <div id="testQuestions">
+                    ${test.questions.map((q, idx) => `
+                        <div class="test-question">
+                            <div class="q-text">Q${idx+1}. ${q.q}</div>
+                            <div class="options">
+                                ${q.options.map((opt, oi) => `
+                                    <label style="display:block;padding:8px 14px;margin:4px 0;background:var(--white);border-radius:8px;border:2px solid var(--gray-200);cursor:pointer;">
+                                        <input type="radio" name="q${idx}" value="${oi}" onchange="testAnswers['${idx}'] = ${oi}" />
+                                        <span>${opt}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-primary gold" onclick="submitTest()">✅ Submit Test</button>
+            `;
+            view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function submitTest() {
+            if (testSubmitted) return;
+            const test = currentTest;
+            if (!test) return;
+            let correct = 0;
+            const results = test.questions.map((q, idx) => {
+                const selected = testAnswers[idx];
+                const isCorrect = selected !== undefined && selected === q.correct;
+                if (isCorrect) correct++;
+                return {
+                    question: q.q,
+                    selected: selected,
+                    correct: q.correct,
+                    isCorrect: isCorrect,
+                    options: q.options
+                };
+            });
+            testSubmitted = true;
+            const total = test.questions.length;
+            const percentage = Math.round((correct / total) * 100);
+            document.getElementById('testPlayView').classList.add('hidden');
+            const resultView = document.getElementById('testResultView');
+            resultView.classList.remove('hidden');
+            const content = document.getElementById('testResultContent');
+            content.innerHTML = `
+                <h3 style="color:var(--navy);">📊 Test Results</h3>
+                <div style="background:var(--gray-50);padding:20px;border-radius:var(--radius);text-align:center;margin:16px 0;">
+                    <div style="font-size:3rem;font-weight:800;color:${percentage >= 70 ? '#28a745' : percentage >= 40 ? '#d4a843' : '#dc3545'};">${percentage}%</div>
+                    <div style="font-size:1rem;color:var(--gray-600);">${correct} / ${total} correct</div>
+                </div>
+                <div>
+                    ${results.map((r, idx) => `
+                        <div style="padding:10px 0;border-bottom:1px solid var(--gray-200);">
+                            <div style="font-weight:500;">Q${idx+1}. ${r.question}</div>
+                            <div style="font-size:0.85rem;color:${r.isCorrect ? '#28a745' : '#dc3545'};">
+                                ${r.isCorrect ? '✅ Correct' : '❌ Incorrect'} 
+                                ${r.selected !== undefined ? `(Your answer: ${r.options[r.selected]})` : '(Not answered)'}
+                                ${!r.isCorrect ? ` · Correct: ${r.options[r.correct]}` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-primary gold mt-16" onclick="closeTestResult()">← Back to Tests</button>
+            `;
+            resultView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(`Test complete! Score: ${percentage}%`, percentage >= 70 ? 'success' : '');
+        }
+
+        function closeTestPlay() {
+            document.getElementById('testPlayView').classList.add('hidden');
+        }
+
+        function closeTestResult() {
+            document.getElementById('testResultView').classList.add('hidden');
+            renderTests();
+        }
+
+        // ----- DASHBOARD (with logout) -----
+        function renderDashboard() {
+            const container = document.getElementById('dashboardContent');
+            const mobile = localStorage.getItem('padhaku_user_mobile') || 'Not set';
+            const totalResources = data.resources.length;
+            const totalTests = data.tests.length;
+            const completedChapters = 12;
+            const streak = 5;
+            container.innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+                    <div>
+                        <h3 style="color:var(--navy);">👋 Welcome back!</h3>
+                        <p style="color:var(--gray-600);font-size:0.9rem;">Mobile: +91 ${mobile}</p>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+                </div>
+                <div class="grid-3" style="margin-bottom:16px;">
+                    <div class="stat-card"><div class="num">${totalResources}</div><div class="label">📚 Resources</div></div>
+                    <div class="stat-card"><div class="num">${totalTests}</div><div class="label">🧪 Tests</div></div>
+                    <div class="stat-card"><div class="num">${completedChapters}</div><div class="label">✅ Chapters Done</div></div>
+                </div>
+                <div class="card" style="margin-bottom:12px;">
+                    <h4 style="color:var(--navy);">🔥 Study Streak: ${streak} days</h4>
+                    <div style="background:var(--gray-200);height:8px;border-radius:8px;margin-top:8px;overflow:hidden;">
+                        <div style="background:var(--gold);height:100%;width:${Math.min(streak * 20, 100)}%;border-radius:8px;"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4 style="color:var(--navy);">📖 Continue Learning</h4>
+                    ${data.resources.slice(0, 3).map(r => `
+                        <div class="resource-item">
+                            <div class="icon">${r.type === 'Video' ? '🎥' : '📄'}</div>
+                            <div class="info"><div class="title">${r.title}</div><div class="meta">${r.class || ''} · ${r.subject || ''}</div></div>
+                        </div>
+                    `).join('')}
+                    ${data.resources.length === 0 ? '<p style="color:var(--gray-500);">No resources yet.</p>' : ''}
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <span class="badge-gold">📌 Saved: 3 items</span>
+                    <span class="badge-gold">📊 Test avg: 72%</span>
+                    <span class="badge-gold">🎯 Goal: 80%</span>
+                </div>
+            `;
+        }
+
+        // ================================================================
+        // GLOBAL SEARCH (unchanged)
+        // ================================================================
+
+        function doGlobalSearch() {
+            const input = document.getElementById('globalSearchInput');
+            const query = input.value.trim().toLowerCase();
+            if (!query) { showToast('Enter a search term.', 'error'); return; }
+            const results = [];
+            data.resources.forEach(r => {
+                if (r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query) || (r.tags && r
+                        .tags.some(t => t.toLowerCase().includes(query)))) {
+                    results.push({ type: r.type === 'Video' ? '🎥' : r.type === 'PDF' ? '📄' : r.type === 'DPP' ?
+                            '📝' : r.type === 'MCQ' ? '🧠' : '📖', title: r.title, desc: r.class + ' · ' + r
+                            .subject, category: 'Resource' });
+                }
+            });
+            data.tests.forEach(t => {
+                if (t.title.toLowerCase().includes(query)) {
+                    results.push({ type: '🧪', title: t.title, desc: t.category, category: 'Test' });
+                }
+            });
+            data.news.forEach(n => {
+                if (n.title.toLowerCase().includes(query)) {
+                    results.push({ type: '📰', title: n.title, desc: n.category, category: 'News' });
+                }
+            });
+            data.roadmaps.forEach(r => {
+                if (r.title.toLowerCase().includes(query) || r.desc.toLowerCase().includes(query)) {
+                    results.push({ type: '🗺️', title: r.title, desc: r.desc, category: 'Roadmap' });
+                }
+            });
+
+            navigateTo('search');
+            const container = document.getElementById('searchResults');
+            if (results.length === 0) {
+                container.innerHTML =
+                `<div class="empty-state">🔍 No results found for "${query}". Try a different term.</div>`;
+            } else {
+                container.innerHTML =
+                    `<p style="color:var(--gray-600);margin-bottom:12px;">Found ${results.length} results for "${query}"</p>` +
+                    results.map(r =>
+                        `<div class="resource-item"><div class="icon">${r.type}</div><div class="info"><div class="title">${r.title}</div><div class="meta">${r.desc} · ${r.category}</div></div></div>`
+                    ).join('');
+            }
+            input.value = '';
+        }
+
+        // ================================================================
+        // MISC
+        // ================================================================
+        function toggleBookmark(btn) {
+            btn.classList.toggle('active');
+            if (btn.classList.contains('active')) {
+                showToast('Bookmarked!', 'success');
+            } else {
+                showToast('Removed bookmark.');
+            }
+        }
+
+        // ================================================================
+        // INIT
+        // ================================================================
+
+        async function init() {
+            // Initialize Supabase
+            initSupabase();
+
+            // Check session
+            const loggedIn = await checkSession();
+            if (loggedIn) {
+                showMainSite();
+                // Set user mobile if available
+                if (supabaseClient) {
+                    const { data: { user } } = await supabaseClient.auth.getUser();
+                    if (user && user.phone) {
+                        localStorage.setItem('padhaku_user_mobile', user.phone.replace('+91', ''));
+                    }
+                }
+                // Render home and other pages
+                const hash = window.location.hash.slice(1) || 'home';
+                if (hash) {
+                    if (hash.startsWith('class-') || hash.startsWith('stream-')) {
+                        route();
+                    } else if (document.getElementById('page-' + hash)) {
+                        navigateTo(hash);
+                    } else {
+                        navigateTo('home');
+                    }
+                } else {
+                    navigateTo('home');
+                }
+                renderHome();
+            } else {
+                showAuthOverlay();
+                // reset auth UI
+                document.getElementById('authStepPhone').style.display = 'block';
+                document.getElementById('authStepOtp').style.display = 'none';
+                document.getElementById('mobileInput').value = '';
+                document.getElementById('phoneError').textContent = '';
+                document.getElementById('otpError').textContent = '';
+                document.getElementById('sendOtpBtn').disabled = false;
+                document.getElementById('verifyOtpBtn').disabled = false;
+                document.getElementById('resendBtn').disabled = true;
+                document.getElementById('resendTimer').textContent = 'Resend OTP in 30s';
+                document.querySelectorAll('#otpContainer input').forEach(inp => inp.value = '');
+                // Focus mobile input
+                document.getElementById('mobileInput').focus();
+            }
+
+            // OTP input auto-focus and navigation
+            const otpInputs = document.querySelectorAll('#otpContainer input');
+            otpInputs.forEach((inp, idx) => {
+                inp.addEventListener('input', (e) => {
+                    const val = e.target.value;
+                    if (val && idx < otpInputs.length - 1) {
+                        otpInputs[idx + 1].focus();
+                    }
+                });
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && idx > 0 && !e.target.value) {
+                        otpInputs[idx - 1].focus();
+                    }
+                    if (e.key === 'Enter') {
+                        verifyOTP();
+                    }
+                });
+            });
+        }
+
+        // expose functions to global scope for inline onclick
+        window.navigateTo = navigateTo;
+        window.navigateToHash = navigateToHash;
+        window.doGlobalSearch = doGlobalSearch;
+        window.renderStudyMaterials = renderStudyMaterials;
+        window.filterCA = filterCA;
+        window.startTest = startTest;
+        window.submitTest = submitTest;
+        window.closeTestPlay = closeTestPlay;
+        window.closeTestResult = closeTestResult;
+        window.closeMobileNav = closeMobileNav;
+        window.showToast = showToast;
+        window.toggleBookmark = toggleBookmark;
+        window.openExamDetail = openExamDetail;
+        window.closeExamDetail = closeExamDetail;
+        window.openRoadmapDetail = openRoadmapDetail;
+        window.closeRoadmapDetail = closeRoadmapDetail;
+        window.showStreamDetail = showStreamDetail;
+        window.logout = logout;
+        // Auth functions
+        window.sendOTP = sendOTP;
+        window.verifyOTP = verifyOTP;
+        window.resendOTP = resendOTP;
+        window.goBackToPhone = goBackToPhone;
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            init();
+        } else {
+            document.addEventListener('DOMContentLoaded', init);
+        }
+    </script>
+
+</body>
+</html>
