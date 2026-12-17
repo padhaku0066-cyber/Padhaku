@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<script>
+  if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "index.html";
+  }
+</script>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
